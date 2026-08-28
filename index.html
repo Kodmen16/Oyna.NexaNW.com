@@ -229,6 +229,56 @@
             color: #00ffff;
             font-weight: 600;
             text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .copy-ip-btn {
+            background: linear-gradient(135deg, #00ffff, #7c3aed);
+            color: #0a0e27;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            white-space: nowrap;
+        }
+
+        .copy-ip-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.8);
+        }
+
+        .copy-ip-btn:active {
+            transform: scale(0.95);
+        }
+
+        .copy-notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #00ffff, #7c3aed);
+            color: #0a0e27;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 2000;
+            font-size: 1rem;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+        }
+
+        .copy-notification.show {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* RULES */
@@ -394,6 +444,15 @@
             .info-grid, .rules-grid {
                 grid-template-columns: 1fr;
             }
+
+            .faq-answer-highlight {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .copy-ip-btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -468,6 +527,10 @@
                         </div>
                         <div class="faq-answer">
                             <p>Minecraft istemcinizi açın, "Sunucu Ekle" butonuna tıklayın ve sunucu adresi olarak "NexaNW_com.aternos.me" yazın. Ardından sunucuya bağlanabilirsiniz.</p>
+                            <div class="faq-answer-highlight">
+                                <span>📋 Sunucu IP: NexaNW_com.aternos.me</span>
+                                <button class="copy-ip-btn" onclick="copyIP()">📋 Kopyala</button>
+                            </div>
                         </div>
                     </div>
 
@@ -519,7 +582,7 @@
                         <div class="faq-answer">
                             <p>Evet! NexaNW sunucusu yeni yetkili ve ekip üyeleri arıyor. Admin, Moderatör, Builder ve diğer rol başvuruları açık. Yetkili olmakla ilgili tüm detaylar ve başvuru şartları için lütfen sunucuya katılın ve destek ekibine ulaşın.</p>
                             <div class="faq-answer-highlight">
-                                💡 İpucu: Sunucuya katıldıktan sonra /yetkilibaşvuru komutunu kullanabilir veya yönetim ekibine doğrudan mesaj gönderebilirsiniz!
+                                <span>💡 İpucu: Sunucuya katıldıktan sonra /yetkilibaşvuru komutunu kullanabilir veya yönetim ekibine doğrudan mesaj gönderebilirsiniz!</span>
                             </div>
                         </div>
                     </div>
@@ -573,6 +636,9 @@
         </div>
     </div>
 
+    <!-- COPY NOTIFICATION -->
+    <div class="copy-notification" id="copyNotification">✅ Sunucu IP'si kopyalandı!</div>
+
     <script>
         function showPage(pageId) {
             // Tüm sayfaları gizle
@@ -602,6 +668,22 @@
 
         function toggleRule(element) {
             element.classList.toggle('expanded');
+        }
+
+        function copyIP() {
+            const ipAddress = "NexaNW_com.aternos.me";
+            navigator.clipboard.writeText(ipAddress).then(() => {
+                // Notification göster
+                const notification = document.getElementById('copyNotification');
+                notification.classList.add('show');
+                
+                // 3 saniye sonra kapat
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }).catch(err => {
+                console.error('Kopyalama başarısız:', err);
+            });
         }
     </script>
 </body>
