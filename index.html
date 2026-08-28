@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexaNW - Yeni Nesil Minecraft Deneyimi</title>
+    <title>NexaNW - Minecraft Server</title>
     <style>
         * {
             margin: 0;
@@ -11,172 +11,264 @@
             box-sizing: border-box;
         }
 
-        :root {
-            --primary-dark: #0a0e27;
-            --secondary-dark: #1a1f3a;
-            --accent-purple: #7c3aed;
-            --accent-neon: #0ff;
-            --accent-blue: #3b82f6;
-            --text-primary: #ffffff;
-            --text-secondary: #a1a5b3;
-            --border-color: rgba(124, 58, 237, 0.2);
-            --glow-color: rgba(124, 58, 237, 0.4);
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Arial', sans-serif;
             background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
-            color: var(--text-primary);
-            overflow-x: hidden;
+            color: #fff;
+            line-height: 1.6;
             min-height: 100vh;
         }
 
         /* NAVBAR */
-        .navbar {
-            position: fixed;
-            top: 0;
-            width: 100%;
+        nav {
             background: rgba(10, 14, 39, 0.95);
             backdrop-filter: blur(10px);
-            border-bottom: 2px solid var(--accent-purple);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
             z-index: 1000;
-            padding: 1rem 0;
-            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.2);
+            border-bottom: 2px solid #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
         }
 
-        .navbar-container {
+        nav .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .navbar-logo .logo-text {
-            font-size: 2rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, #0ff, #7c3aed);
+        nav .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00ffff, #7c3aed);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            text-shadow: 0 0 20px var(--glow-color);
-            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            cursor: pointer;
         }
 
-        .nav-menu {
-            display: flex;
+        nav ul {
             list-style: none;
+            display: flex;
             gap: 2rem;
-            align-items: center;
         }
 
-        .nav-link {
-            color: var(--text-secondary);
+        nav a {
+            color: #fff;
             text-decoration: none;
-            transition: all 0.3s ease;
-            position: relative;
+            transition: 0.3s;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        /* PAGES */
+        .page {
+            display: none;
+            padding-top: 80px;
+            min-height: 100vh;
+            padding-bottom: 4rem;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(0, 255, 255, 0.05));
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            background: linear-gradient(135deg, #00ffff, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(0, 255, 255, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(0, 255, 255, 0.8); }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #00ffff;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .hero .footer-text {
             font-size: 1rem;
+            color: #a1a5b3;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        /* SERVER INFO */
+        .server-info {
+            padding: 4rem 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(0, 255, 255, 0.1));
+            border: 2px solid #7c3aed;
+            border-radius: 10px;
+            padding: 2rem;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.2);
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            border-color: #00ffff;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+        }
+
+        .info-card h3 {
+            color: #00ffff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+        }
+
+        .info-card p {
+            font-size: 1.1rem;
+            color: #a1a5b3;
+        }
+
+        /* FAQ */
+        .faq-section {
+            padding: 4rem 2rem;
+        }
+
+        .faq-item {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(0, 255, 255, 0.1));
+            border: 2px solid #7c3aed;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
             font-weight: 600;
         }
 
-        .nav-link:hover {
-            color: var(--accent-neon);
-            text-shadow: 0 0 10px var(--accent-neon);
+        .faq-question:hover {
+            background: rgba(0, 255, 255, 0.1);
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
         }
 
-        .nav-link.join-btn {
-            background: linear-gradient(135deg, #7c3aed, #3b82f6);
-            padding: 0.8rem 2rem;
-            border-radius: 8px;
-            border: 2px solid #0ff;
-            cursor: pointer;
-            font-size: 0.95rem;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 15px rgba(124, 58, 237, 0.5);
-        }
-
-        .nav-link.join-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0 30px rgba(124, 58, 237, 0.8);
-            border-color: #7c3aed;
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-        }
-
-        .hamburger span {
-            width: 25px;
-            height: 3px;
-            background: var(--accent-neon);
-            margin: 5px 0;
+        .faq-arrow {
+            font-size: 1.5rem;
             transition: 0.3s;
-            border-radius: 2px;
         }
 
-        /* HERO SECTION */
-        .hero {
-            margin-top: 70px;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
+        .faq-item.active .faq-arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
             overflow: hidden;
-            padding: 2rem;
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(15, 255, 255, 0.05));
+            transition: max-height 0.3s ease;
+            background: rgba(0, 0, 0, 0.2);
         }
 
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 1000px;
-            height: 1000px;
-            background: radial-gradient(circle, rgba(124, 58, 237, 0.2), transparent);
-            border-radius: 50%;
-            animation: float 20s ease-in-out infinite;
-            z-index: 0;
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 1.5rem;
         }
 
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: -50%;
-            left: -50%;
-            width: 1000px;
-            height: 1000px;
-            background: radial-gradient(circle, rgba(15, 255, 255, 0.15), transparent);
-            border-radius: 50%;
-            animation: float 15s ease-in-out infinite reverse;
-            z-index: 0;
+        .faq-answer p {
+            color: #a1a5b3;
+            line-height: 1.8;
         }
 
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(50px, 50px); }
+        /* RULES */
+        .rules-section {
+            padding: 4rem 2rem;
         }
 
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            animation: slideInDown 0.8s ease;
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
         }
 
-        @keyframes slideInDown {
+        .rule-card {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(0, 255, 255, 0.1));
+            border: 2px solid #7c3aed;
+            border-radius: 10px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.2);
+        }
+
+        .rule-card:hover {
+            transform: translateY(-10px);
+            border-color: #00ffff;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+        }
+
+        .rule-card h3 {
+            color: #00ffff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+        }
+
+        .rule-card p {
+            color: #a1a5b3;
+            display: none;
+        }
+
+        .rule-card.expanded p {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
             from {
                 opacity: 0;
-                transform: translateY(-50px);
+                transform: translateY(-10px);
             }
             to {
                 opacity: 1;
@@ -184,134 +276,43 @@
             }
         }
 
-        .hero-title {
-            font-size: 6rem;
-            font-weight: 900;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #0ff, #7c3aed, #3b82f6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-shadow: 0 0 50px var(--glow-color);
-            letter-spacing: 4px;
-            animation: glow 2s ease-in-out infinite;
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
         }
 
-        @keyframes glow {
-            0%, 100% { text-shadow: 0 0 20px rgba(124, 58, 237, 0.5); }
-            50% { text-shadow: 0 0 40px rgba(124, 58, 237, 0.8); }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
-        .hero-subtitle {
-            font-size: 1.8rem;
-            color: #0ff;
-            margin-bottom: 2rem;
-            font-weight: 400;
-            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
-        }
-
-        .hero-ip {
+        .modal.active {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 1rem;
-            margin-bottom: 3rem;
-            flex-wrap: wrap;
         }
 
-        .ip-text {
-            font-size: 1.5rem;
-            color: #0ff;
-            font-family: 'Courier New', monospace;
-            font-weight: 700;
-            text-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
-            border: 2px solid #0ff;
-            padding: 0.8rem 1.5rem;
-            border-radius: 8px;
-        }
-
-        .ip-copy-btn {
-            background: linear-gradient(135deg, #7c3aed, #3b82f6);
-            color: white;
-            border: 2px solid #0ff;
-            padding: 0.8rem 1.5rem;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            font-size: 1rem;
-            box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
-        }
-
-        .ip-copy-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0 40px rgba(124, 58, 237, 0.8);
-        }
-
-        .hero-button {
-            background: linear-gradient(135deg, #0ff, #7c3aed);
-            color: #0a0e27;
-            border: none;
-            padding: 1.2rem 3rem;
-            border-radius: 10px;
-            font-size: 1.3rem;
-            font-weight: 900;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: inline-block;
-            letter-spacing: 2px;
-            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
-        }
-
-        .hero-button:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0 50px rgba(0, 255, 255, 0.7);
-        }
-
-        .copy-notification {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: linear-gradient(135deg, #0ff, #7c3aed);
-            color: #0a0e27;
-            padding: 1.2rem 2.5rem;
-            border-radius: 10px;
-            font-weight: 700;
-            opacity: 0;
-            transform: translateY(20px);
-            pointer-events: none;
-            transition: all 0.3s ease;
-            z-index: 2000;
-            font-size: 1.1rem;
-        }
-
-        .copy-notification.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* SERVER STATUS */
-        .server-status {
-            display: flex;
-            justify-content: center;
-            padding: 4rem 2rem;
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(15, 255, 255, 0.05));
-        }
-
-        .status-card {
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(15, 255, 255, 0.1));
-            backdrop-filter: blur(10px);
-            border: 2px solid #7c3aed;
+        .modal-content {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            border: 3px solid #00ffff;
             border-radius: 15px;
             padding: 3rem;
-            max-width: 350px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 0 30px rgba(124, 58, 237, 0.3);
-            animation: slideInUp 0.8s ease;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.6);
+            animation: slideUp 0.3s ease;
+            position: relative;
         }
 
-        @keyframes slideInUp {
+        @keyframes slideUp {
             from {
                 opacity: 0;
                 transform: translateY(50px);
@@ -322,806 +323,279 @@
             }
         }
 
-        .status-indicator {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            margin: 0 auto 1.5rem;
-            animation: pulse 2s ease-in-out infinite;
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #00ffff;
+            transition: 0.3s;
         }
 
-        .status-indicator.online {
-            background: #10b981;
-            box-shadow: 0 0 20px #10b981;
+        .modal-close:hover {
+            text-shadow: 0 0 15px #00ffff;
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.3); opacity: 0.7; }
+        .modal-content h2 {
+            color: #00ffff;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
         }
 
-        .status-card h2 {
-            font-size: 1.6rem;
+        .modal-content p {
+            color: #a1a5b3;
+            line-height: 1.8;
             margin-bottom: 1rem;
-            color: #0ff;
-            text-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
-        }
-
-        .status-text {
-            font-size: 1.4rem;
-            color: #10b981;
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-
-        .status-ip {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            font-family: 'Courier New', monospace;
-            margin-bottom: 2rem;
         }
 
         /* SECTIONS */
-        .section-title {
-            text-align: center;
-            font-size: 3rem;
-            margin-bottom: 4rem;
-            background: linear-gradient(135deg, #0ff, #7c3aed);
+        h2 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #00ffff, #7c3aed);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            font-weight: 900;
-            text-shadow: 0 0 30px rgba(124, 58, 237, 0.3);
-        }
-
-        /* GAME MODES */
-        .gamemodes {
-            padding: 6rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .modes-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 3rem;
-        }
-
-        .mode-card {
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(15, 255, 255, 0.1));
-            backdrop-filter: blur(10px);
-            border: 2px solid #7c3aed;
-            border-radius: 15px;
-            padding: 2.5rem;
-            text-align: center;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
-        }
-
-        .mode-card:hover {
-            transform: translateY(-15px);
-            border-color: #0ff;
-            box-shadow: 0 0 40px rgba(0, 255, 255, 0.4);
-        }
-
-        .mode-card.coming-soon {
-            opacity: 0.8;
-        }
-
-        .coming-soon-badge {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: linear-gradient(135deg, #f59e0b, #d97706);
-            color: white;
-            padding: 0.6rem 1rem;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
-        }
-
-        .mode-icon {
-            font-size: 4rem;
-            margin-bottom: 1.5rem;
-            animation: bounce 2s ease-in-out infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .mode-card h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            color: #0ff;
-            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
-        }
-
-        .mode-description {
-            color: var(--text-secondary);
-            font-size: 1rem;
             margin-bottom: 2rem;
-            line-height: 1.8;
-        }
-
-        .mode-status {
-            display: inline-block;
-            padding: 0.6rem 1.5rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            letter-spacing: 1px;
-        }
-
-        .mode-status.active {
-            background: rgba(16, 185, 129, 0.3);
-            color: #10b981;
-            border: 2px solid #10b981;
-            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
-        }
-
-        .mode-status.upcoming {
-            background: rgba(245, 158, 11, 0.3);
-            color: #f59e0b;
-            border: 2px solid #f59e0b;
-            box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
-        }
-
-        .mode-button {
-            background: linear-gradient(135deg, #7c3aed, #3b82f6);
-            color: white;
-            border: 2px solid #0ff;
-            padding: 0.9rem 2rem;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            font-size: 1rem;
-            box-shadow: 0 0 15px rgba(124, 58, 237, 0.3);
-        }
-
-        .mode-button:hover:not(:disabled) {
-            transform: scale(1.08);
-            box-shadow: 0 0 30px rgba(124, 58, 237, 0.6);
-        }
-
-        .mode-button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        /* FEATURES */
-        .features {
-            padding: 6rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .features-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .feature-card {
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(15, 255, 255, 0.08));
-            backdrop-filter: blur(10px);
-            border: 2px solid #7c3aed;
-            border-radius: 12px;
-            padding: 2rem;
             text-align: center;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 15px rgba(124, 58, 237, 0.2);
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            border-color: #0ff;
-            box-shadow: 0 0 35px rgba(0, 255, 255, 0.3);
-        }
-
-        .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .feature-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: #0ff;
-        }
-
-        .feature-card p {
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
-
-        /* STATISTICS */
-        .statistics {
-            padding: 6rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .stat-box {
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(15, 255, 255, 0.15));
-            border: 2px solid #7c3aed;
-            border-radius: 12px;
-            padding: 2.5rem;
-            text-align: center;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
-        }
-
-        .stat-box:hover {
-            transform: scale(1.08);
-            border-color: #0ff;
-            box-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
-        }
-
-        .stat-number {
-            font-size: 3rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, #0ff, #7c3aed);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.8rem;
-            text-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
-        }
-
-        .stat-label {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            font-weight: 600;
-        }
-
-        /* STAFF */
-        .staff {
-            padding: 6rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .staff-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .staff-card {
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(15, 255, 255, 0.1));
-            backdrop-filter: blur(10px);
-            border: 2px solid #7c3aed;
-            border-radius: 12px;
-            padding: 2.5rem;
-            text-align: center;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
-        }
-
-        .staff-card:hover {
-            transform: translateY(-10px);
-            border-color: #0ff;
-            box-shadow: 0 0 35px rgba(0, 255, 255, 0.3);
-        }
-
-        .staff-rank {
-            background: linear-gradient(135deg, #7c3aed, #3b82f6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-size: 1rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            margin-bottom: 1rem;
-        }
-
-        .staff-name {
-            font-size: 1.4rem;
-            color: #0ff;
-            font-weight: 700;
-            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
-        }
-
-        /* RULES */
-        .rules {
-            padding: 6rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .rules-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .rule-card {
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(15, 255, 255, 0.1));
-            backdrop-filter: blur(10px);
-            border: 2px solid #7c3aed;
-            border-radius: 12px;
-            padding: 2rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
-        }
-
-        .rule-card:hover {
-            transform: translateY(-10px);
-            border-color: #0ff;
-            box-shadow: 0 0 35px rgba(0, 255, 255, 0.3);
-        }
-
-        .rule-card h3 {
-            color: #0ff;
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-            text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
-        }
-
-        .rule-card p {
-            color: var(--text-secondary);
-            line-height: 1.7;
-            font-size: 0.95rem;
-        }
-
-        /* FOOTER */
-        .footer {
-            background: linear-gradient(135deg, #0a0e27, #1a1f3a);
-            border-top: 2px solid #7c3aed;
-            padding: 4rem 2rem 2rem;
-            margin-top: 4rem;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto 3rem;
-            text-align: center;
-        }
-
-        .footer-main h3 {
-            font-size: 1.8rem;
-            background: linear-gradient(135deg, #0ff, #7c3aed);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.8rem;
-            font-weight: 900;
-        }
-
-        .footer-main p {
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-            font-size: 1.1rem;
-        }
-
-        .footer-links {
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-        }
-
-        .footer-links a {
-            color: #0ff;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            font-weight: 600;
-        }
-
-        .footer-links a:hover {
-            color: #7c3aed;
-            text-shadow: 0 0 10px rgba(124, 58, 237, 0.5);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid #7c3aed;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
         }
 
         /* RESPONSIVE */
         @media (max-width: 768px) {
-            .hero-title {
-                font-size: 3.5rem;
-            }
-
-            .hero-subtitle {
-                font-size: 1.3rem;
-            }
-
-            .section-title {
-                font-size: 2.2rem;
-            }
-
-            .nav-menu {
-                position: absolute;
-                top: 70px;
-                right: 0;
-                width: 100%;
-                background: rgba(10, 14, 39, 0.98);
-                flex-direction: column;
+            nav ul {
                 gap: 1rem;
-                padding: 2rem;
-                display: none;
-                border-bottom: 2px solid #7c3aed;
+                font-size: 0.9rem;
             }
 
-            .nav-menu.active {
-                display: flex;
+            .hero h1 {
+                font-size: 3rem;
             }
 
-            .hamburger {
-                display: flex;
+            .hero p {
+                font-size: 1.2rem;
             }
 
-            .modes-container,
-            .features-container,
-            .stats-container,
-            .staff-container,
-            .rules-container {
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .info-grid, .rules-grid {
                 grid-template-columns: 1fr;
-            }
-
-            .gamemodes,
-            .features,
-            .statistics,
-            .staff,
-            .rules {
-                padding: 3rem 1rem;
-            }
-
-            .copy-notification {
-                bottom: 20px;
-                right: 20px;
-                padding: 1rem 2rem;
-                font-size: 1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero-title {
-                font-size: 2rem;
-            }
-
-            .hero-subtitle {
-                font-size: 1rem;
-            }
-
-            .navbar-container {
-                padding: 0 1rem;
-            }
-
-            .section-title {
-                font-size: 1.6rem;
-            }
-
-            .stat-number {
-                font-size: 2rem;
-            }
-
-            .nav-menu {
-                top: 60px;
-                padding: 1.5rem;
-            }
-
-            .hero-ip {
-                flex-direction: column;
             }
         }
     </style>
 </head>
 <body>
     <!-- NAVBAR -->
-    <nav class="navbar">
-        <div class="navbar-container">
-            <div class="navbar-logo">
-                <span class="logo-text">NexaNW</span>
-            </div>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Ana Sayfa</a></li>
-                <li><a href="#gamemodes" class="nav-link">Oyun Modları</a></li>
-                <li><a href="#features" class="nav-link">Özellikler</a></li>
-                <li><a href="#rules" class="nav-link">Kurallar</a></li>
-                <li><a href="#" class="nav-link join-btn">SUNUCUYA KATIL</a></li>
+    <nav>
+        <div class="container">
+            <div class="logo" onclick="showPage('home')">NexaNW</div>
+            <ul>
+                <li><a onclick="showPage('home')">Ana Sayfa</a></li>
+                <li><a onclick="showPage('server')">Sunucu Bilgileri</a></li>
+                <li><a onclick="showPage('faq')">SSS</a></li>
+                <li><a onclick="showPage('rules')">Kurallar</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- HERO SECTION -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">NexaNW</h1>
-            <p class="hero-subtitle">Yeni nesil Minecraft deneyimi.</p>
-            <div class="hero-ip">
-                <span class="ip-text">NexaNW.aternos.me</span>
-                <button class="ip-copy-btn" onclick="copyIP()">[ IP'Yİ KOPYALA ]</button>
-            </div>
-            <button class="hero-button">[ SUNUCUYA KATIL ]</button>
-            <div class="copy-notification" id="copyNotification">IP kopyalandı!</div>
+    <!-- ANA SAYFA -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <h1>NexaNW</h1>
+            <p>Yeni Nesil Minecraft Deneyimi</p>
+            <div class="footer-text">© 2026 NexaNW. Tüm Hakları Saklıdır.</div>
         </div>
-    </section>
+    </div>
 
-    <!-- SERVER STATUS -->
-    <section class="server-status">
-        <div class="status-card">
-            <div class="status-indicator online"></div>
-            <h2>SUNUCU DURUMU</h2>
-            <p class="status-text">Çevrimiçi</p>
-            <p class="status-ip">NexaNW.aternos.me</p>
-            <div class="status-players">
-                <span class="player-count">-</span>
-                <span class="player-label">Oyuncu</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- GAME MODES -->
-    <section id="gamemodes" class="gamemodes">
-        <h2 class="section-title">OYUN MODLARI</h2>
-        <div class="modes-container">
-            <!-- BoxPvP -->
-            <div class="mode-card">
-                <div class="mode-icon">⚔️</div>
-                <h3>BoxPvP</h3>
-                <p class="mode-description">Rakiplerinle savaş, güçlen, ekipmanını geliştir ve BoxPvP arenasında zirveye çık.</p>
-                <div class="mode-status active">AKTİF</div>
-                <button class="mode-button">İNCELE</button>
-            </div>
-
-            <!-- SMP -->
-            <div class="mode-card">
-                <div class="mode-icon">🌲</div>
-                <h3>SMP</h3>
-                <p class="mode-description">Arkadaşlarınla birlikte keşfet, geliştir, savaş ve kendi maceranı oluştur.</p>
-                <div class="mode-status active">AKTİF</div>
-                <button class="mode-button">İNCELE</button>
-            </div>
-
-            <!-- Skyblock -->
-            <div class="mode-card coming-soon">
-                <div class="coming-soon-badge">YAKINDA</div>
-                <div class="mode-icon">☁️</div>
-                <h3>Skyblock</h3>
-                <p class="mode-description">Küçük bir adadan başlayıp devasa bir imparatorluk kur.</p>
-                <div class="mode-status upcoming">YAKINDA</div>
-                <button class="mode-button" disabled>İNCELE</button>
-            </div>
-
-            <!-- Towny -->
-            <div class="mode-card coming-soon">
-                <div class="coming-soon-badge">YAKINDA</div>
-                <div class="mode-icon">🏰</div>
-                <h3>Towny</h3>
-                <p class="mode-description">Kendi şehrini kur, topraklarını genişlet ve kendi medeniyetini oluştur.</p>
-                <div class="mode-status upcoming">YAKINDA</div>
-                <button class="mode-button" disabled>İNCELE</button>
+    <!-- SUNUCU BİLGİLERİ -->
+    <div id="server" class="page">
+        <div class="server-info">
+            <div class="container">
+                <h2>Sunucu Bilgileri</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>🌐 Sunucu IP</h3>
+                        <p>NexaNW.aternos.me</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>⚙️ Java Sürümleri</h3>
+                        <p>1.21 - 1.21.11 arası tüm sürümler desteklenir</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🎮 Oyun Modları</h3>
+                        <p>SMP, BoxPvP, Skyblock (Yakında), Towny (Yakında)</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>📊 Sunucu Durumu</h3>
+                        <p>🟢 Çevrimiçi ve Aktif</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>👥 Oyuncu Kapasitesi</h3>
+                        <p>Sınırsız Oyuncu</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>💬 İletişim</h3>
+                        <p>Sunucuda oyuncu destek ekibi bulunmaktadır</p>
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- FEATURES -->
-    <section id="features" class="features">
-        <h2 class="section-title">NEDEN NEXANW?</h2>
-        <div class="features-container">
-            <div class="feature-card">
-                <div class="feature-icon">⚡</div>
-                <h3>Aktif Gelişim</h3>
-                <p>Sunucumuz sürekli geliştiriliyor.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🎮</div>
-                <h3>Farklı Oyun Modları</h3>
-                <p>SMP ve BoxPvP ile başlayan networkümüz büyüyor.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">👥</div>
-                <h3>Topluluk</h3>
-                <p>Birlikte oynayan, birlikte gelişen bir topluluk.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🚀</div>
-                <h3>Sürekli Yenilik</h3>
-                <p>Yeni sistemler ve oyun modları sürekli ekleniyor.</p>
-            </div>
-        </div>
-    </section>
+    <!-- SSS -->
+    <div id="faq" class="page">
+        <div class="faq-section">
+            <div class="container">
+                <h2>Sıkça Sorulan Sorular</h2>
+                <div style="margin-top: 3rem;">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Sunucuya nasıl katılırım?</span>
+                            <span class="faq-arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Minecraft istemcinizi açın, "Sunucu Ekle" butonuna tıklayın ve sunucu adresi olarak "NexaNW.aternos.me" yazın. Ardından sunucuya bağlanabilirsiniz.</p>
+                        </div>
+                    </div>
 
-    <!-- STATISTICS -->
-    <section class="statistics">
-        <h2 class="section-title">NexaNW İSTATİSTİKLERİ</h2>
-        <div class="stats-container">
-            <div class="stat-box">
-                <div class="stat-number">2+</div>
-                <div class="stat-label">Aktif Oyun Modu</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-number">4</div>
-                <div class="stat-label">Planlanan Oyun Modu</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-number">2026</div>
-                <div class="stat-label">NexaNW Kuruluş Yılı</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-number">∞</div>
-                <div class="stat-label">Macera</div>
-            </div>
-        </div>
-    </section>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Hangi Java versiyonları destekleniyor?</span>
+                            <span class="faq-arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Sunucumuz Java 1.21 ile 1.21.11 arasındaki tüm sürümleri desteklemektedir. Eğer eski bir versiyonunuz varsa lütfen güncelleyin.</p>
+                        </div>
+                    </div>
 
-    <!-- STAFF -->
-    <section class="staff">
-        <h2 class="section-title">YETKİLİ EKİBİ</h2>
-        <div class="staff-container">
-            <div class="staff-card">
-                <div class="staff-rank">Kurucu</div>
-                <p class="staff-name">NexaNW Yönetimi</p>
-            </div>
-            <div class="staff-card">
-                <div class="staff-rank">Admin</div>
-                <p class="staff-name">NexaNW Yönetimi</p>
-            </div>
-            <div class="staff-card">
-                <div class="staff-rank">Moderatör</div>
-                <p class="staff-name">NexaNW Ekibi</p>
-            </div>
-        </div>
-    </section>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Sunucu ne zaman online olur?</span>
+                            <span class="faq-arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Sunucumuz 24/7 online olarak hizmet vermektedir. Bakım çalışmaları dışında her zaman erişilebilir olacaktır.</p>
+                        </div>
+                    </div>
 
-    <!-- RULES SECTION -->
-    <section id="rules" class="rules">
-        <h2 class="section-title">NexaNW KURALLARI</h2>
-        <div class="rules-container">
-            <div class="rule-card">
-                <h3>🚫 Hile Kullanımı</h3>
-                <p>Hile, mod ve uyumsuz yazılım kullanımı kesinlikle yasaktır. Tespit edildiğiniz takdirde kalıcı yasaklanacaksınız.</p>
-            </div>
-            <div class="rule-card">
-                <h3>😤 Küfür ve Hakaret</h3>
-                <p>Diğer oyuncuları küfürle veya hakaretle rahatsız etmek yasaktır. Saygılı bir ortam oluşturmaya yardımcı olun.</p>
-            </div>
-            <div class="rule-card">
-                <h3>📢 Reklam</h3>
-                <p>Diğer sunucuları veya hizmetleri reklamını yapmak kesinlikle yasaktır.</p>
-            </div>
-            <div class="rule-card">
-                <h3>🔕 Spam</h3>
-                <p>Sohbet, mesaj veya komutları spamlamak yasaktır.</p>
-            </div>
-            <div class="rule-card">
-                <h3>🐛 Bug Kullanımı</h3>
-                <p>Bulduğunuz hataları admin ekibine bildirin. Kasıtlı bug kullanımı ceza sebebidir.</p>
-            </div>
-            <div class="rule-card">
-                <h3>💰 Dolandırıcılık</h3>
-                <p>Diğer oyuncuları kandırıp, aldatıp veya dolandırmaya çalışmak yasaktır.</p>
-            </div>
-            <div class="rule-card">
-                <h3>⚖️ Saygısızlık</h3>
-                <p>Yönetim ekibine veya diğer oyunculara karşı saygısızlık yapan oyuncular cezalandırılacaktır.</p>
-            </div>
-            <div class="rule-card">
-                <h3>🤝 Genel Davranış</h3>
-                <p>Lütfen tüm oyuncular için eğlenceli ve güvenli bir ortam oluşturmaya yardımcı olun.</p>
-            </div>
-        </div>
-    </section>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Skyblock ve Towny modları ne zaman açılacak?</span>
+                            <span class="faq-arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Skyblock ve Towny modları çok yakında sunucuya eklenecektir. Güncellemeler için sunucuyu takip etmeyi unutmayın!</p>
+                        </div>
+                    </div>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-main">
-                <h3>NexaNW</h3>
-                <p>"Yeni nesil Minecraft deneyimi."</p>
-            </div>
-            <div class="footer-links">
-                <a href="#home">Ana Sayfa</a>
-                <span> | </span>
-                <a href="#gamemodes">Oyun Modları</a>
-                <span> | </span>
-                <a href="#rules">Kurallar</a>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>Kuralları ihlal edersem ne olur?</span>
+                            <span class="faq-arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Kuralları ihlal eden oyuncular uyarı, mute, geçici yasak veya kalıcı yasak cezası alabilirler. Ceza türü ihlal türüne bağlı olarak değişir.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 NexaNW. Tüm hakları saklıdır.</p>
+    </div>
+
+    <!-- KURALLAR -->
+    <div id="rules" class="page">
+        <div class="rules-section">
+            <div class="container">
+                <h2>NexaNW Kuralları</h2>
+                <div class="rules-grid" style="margin-top: 3rem;">
+                    <div class="rule-card" onclick="toggleRule(this)">
+                        <h3>🚫 Hile Kullanımı</h3>
+                        <p>Hile, mod ve uyumsuz yazılım kullanımı kesinlikle yasaktır. Tespit edildiğiniz takdirde kalıcı yasaklanacaksınız.</p>
+                    </div>
+
+                    <div class="rule-card" onclick="toggleRule(this)">
+                        <h3>😤 Küfür ve Hakaret</h3>
+                        <p>Diğer oyuncuları küfürle veya hakaretle rahatsız etmek yasaktır. Saygılı bir ortam oluşturmaya yardımcı olun.</p>
+                    </div>
+
+                    <div class="rule-card" onclick="toggleRule(this)">
+                        <h3>📢 Reklam</h3>
+                        <p>Diğer sunucuları veya hizmetleri reklamını yapmak kesinlikle yasaktır.</p>
+                    </div>
+
+                    <div class="rule-card" onclick="toggleRule(this)">
+                        <h3>🔕 Spam</h3>
+                        <p>Sohbet, mesaj veya komutları spamlamak yasaktır.</p>
+                    </div>
+
+                    <div class="rule-card" onclick="toggleRule(this)">
+                        <h3>🐛 Bug Kullanımı</h3>
+                        <p>Bulduğunuz hataları admin ekibine bildirin. Kasıtlı bug kullanımı ceza sebebidir.</p>
+                    </div>
+
+                    <div class="rule-card" onclick="toggleRule(this)">
+                        <h3>💰 Dolandırıcılık</h3>
+                        <p>Diğer oyuncuları kandırıp, aldatıp veya dolandırmaya çalışmak yasaktır.</p>
+                    </div>
+
+                    <div class="rule-card" onclick="toggleRule(this)">
+                        <h3>⚖️ Saygısızlık</h3>
+                        <p>Yönetim ekibine veya diğer oyunculara karşı saygısızlık yapan oyuncular cezalandırılacaktır.</p>
+                    </div>
+
+                    <div class="rule-card" onclick="toggleRule(this)">
+                        <h3>🤝 Genel Davranış</h3>
+                        <p>Lütfen tüm oyuncular için eğlenceli ve güvenli bir ortam oluşturmaya yardımcı olun.</p>
+                    </div>
+                </div>
+            </div>
         </div>
-    </footer>
+    </div>
+
+    <!-- MODAL -->
+    <div id="ruleModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Kural</h2>
+            <p id="modalDescription"></p>
+        </div>
+    </div>
 
     <script>
-        // IP Kopyalama Fonksiyonu
-        function copyIP() {
-            const ip = "NexaNW.aternos.me";
-            
-            navigator.clipboard.writeText(ip).then(() => {
-                const notification = document.getElementById('copyNotification');
-                notification.classList.add('show');
-                
-                setTimeout(() => {
-                    notification.classList.remove('show');
-                }, 2000);
-            }).catch(() => {
-                const textarea = document.createElement('textarea');
-                textarea.value = ip;
-                document.body.appendChild(textarea);
-                textarea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textarea);
-                
-                const notification = document.getElementById('copyNotification');
-                notification.classList.add('show');
-                
-                setTimeout(() => {
-                    notification.classList.remove('show');
-                }, 2000);
-            });
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
         }
 
-        // Hamburger Menu Toggle
-        const hamburger = document.querySelector('.hamburger');
-        const navMenu = document.querySelector('.nav-menu');
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('active');
+        }
 
-        hamburger.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-        });
-
-        // Kapatma hamburger menüsü link tıklanıldığında
-        const navLinks = document.querySelectorAll('.nav-link');
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
-            });
-        });
-
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const joinButtons = document.querySelectorAll('.hero-button, .nav-link.join-btn');
-            joinButtons.forEach(button => {
-                button.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    alert('Sunucuya katılmak için Minecraft istemcisinde:\nSunucu Ekle → NexaNW.aternos.me');
-                });
-            });
+        function toggleRule(element) {
+            element.classList.toggle('expanded');
+            const title = element.querySelector('h3').textContent;
+            const description = element.querySelector('p').textContent;
             
-            document.querySelectorAll('.mode-button:not(:disabled)').forEach(button => {
-                button.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const modeName = this.closest('.mode-card').querySelector('h3').textContent;
-                    alert(`${modeName} modu hakkında daha fazla bilgi için Minecraft sunucusuna bağlanın!`);
-                });
-            });
-        });
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDescription').textContent = description;
+            document.getElementById('ruleModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('ruleModal').classList.remove('active');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('ruleModal');
+            if (event.target == modal) {
+                modal.classList.remove('active');
+            }
+        }
     </script>
 </body>
 </html>
