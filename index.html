@@ -220,6 +220,17 @@
             line-height: 1.8;
         }
 
+        .faq-answer-highlight {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(124, 58, 237, 0.2));
+            border-left: 3px solid #00ffff;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            color: #00ffff;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+        }
+
         /* RULES */
         .rules-section {
             padding: 4rem 2rem;
@@ -476,7 +487,7 @@
                             <span class="faq-arrow">▼</span>
                         </div>
                         <div class="faq-answer">
-                            <p>Sunucumuz 24/7 online olarak hizmet vermektedir. Bakım çalışmaları dışında her zaman erişilebilir olacaktır.</p>
+                            <p>Sunucumuz genellikle aktiftir ve çoğu zaman erişilebilir durumdadır. Bakım çalışmaları ve teknik sorunlar dışında her zaman oyuncu kabul etmeye hazırız.</p>
                         </div>
                     </div>
 
@@ -499,6 +510,19 @@
                             <p>Kuralları ihlal eden oyuncular uyarı, mute, geçici yasak veya kalıcı yasak cezası alabilirler. Ceza türü ihlal türüne bağlı olarak değişir.</p>
                         </div>
                     </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span>🎯 Yetkili Alımı Var mı?</span>
+                            <span class="faq-arrow">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Evet! NexaNW sunucusu yeni yetkili ve ekip üyeleri arıyor. Admin, Moderatör, Builder ve diğer rol başvuruları açık. Yetkili olmakla ilgili tüm detaylar ve başvuru şartları için lütfen sunucuya katılın ve destek ekibine ulaşın.</p>
+                            <div class="faq-answer-highlight">
+                                💡 İpucu: Sunucuya katıldıktan sonra /yetkilibaşvuru komutunu kullanabilir veya yönetim ekibine doğrudan mesaj gönderebilirsiniz!
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -509,92 +533,75 @@
         <div class="rules-section">
             <div class="container">
                 <h2>NexaNW Kuralları</h2>
-                <div class="rules-grid" style="margin-top: 3rem;">
+                <div class="rules-grid">
                     <div class="rule-card" onclick="toggleRule(this)">
                         <h3>🚫 Hile Kullanımı</h3>
-                        <p>Hile, mod ve uyumsuz yazılım kullanımı kesinlikle yasaktır. Tespit edildiğiniz takdirde kalıcı yasaklanacaksınız.</p>
+                        <p>Herhangi bir türde hile, mod veya cheat kullanımı kesinlikle yasaktır. Tespit edilenler kalıcı olarak banlanır.</p>
                     </div>
 
                     <div class="rule-card" onclick="toggleRule(this)">
-                        <h3>😤 Küfür ve Hakaret</h3>
-                        <p>Diğer oyuncuları küfürle veya hakaretle rahatsız etmek yasaktır. Saygılı bir ortam oluşturmaya yardımcı olun.</p>
+                        <h3>💬 Küfür ve Hakaret</h3>
+                        <p>Diğer oyunculara küfür etmek, aşağılamak veya hakaret etmek kesinlikle yasaktır. Saygılı bir ortam oluşturulmalıdır.</p>
                     </div>
 
                     <div class="rule-card" onclick="toggleRule(this)">
                         <h3>📢 Reklam</h3>
-                        <p>Diğer sunucuları veya hizmetleri reklamını yapmak kesinlikle yasaktır.</p>
+                        <p>Başka sunucu, Discord serveri veya sitelerin reklamını yapmak kesinlikle yasaktır. Yakalananlara mute ve ban cezası verilir.</p>
                     </div>
 
                     <div class="rule-card" onclick="toggleRule(this)">
-                        <h3>🔕 Spam</h3>
-                        <p>Sohbet, mesaj veya komutları spamlamak yasaktır.</p>
+                        <h3>🔄 Spam</h3>
+                        <p>Chat'te spam mesaj göndermek, aynı mesajı defalarca tekrarlamak, uzun yazılar yazmak yasaktır. Mute cezası alabilirsiniz.</p>
                     </div>
 
                     <div class="rule-card" onclick="toggleRule(this)">
                         <h3>🐛 Bug Kullanımı</h3>
-                        <p>Bulduğunuz hataları admin ekibine bildirin. Kasıtlı bug kullanımı ceza sebebidir.</p>
+                        <p>Sunucuda keşfettiğiniz bug veya exploitlara yönelik yapmayın. Hemen yönetim ekibine bildirin. Kullananlar cezalandırılır.</p>
                     </div>
 
                     <div class="rule-card" onclick="toggleRule(this)">
                         <h3>💰 Dolandırıcılık</h3>
-                        <p>Diğer oyuncuları kandırıp, aldatıp veya dolandırmaya çalışmak yasaktır.</p>
+                        <p>Diğer oyuncuları dolandırmak, aldatmak, eşya/para çalmak kesinlikle yasaktır. Ciddi cezalar uygulanır.</p>
                     </div>
 
                     <div class="rule-card" onclick="toggleRule(this)">
-                        <h3>⚖️ Saygısızlık</h3>
-                        <p>Yönetim ekibine veya diğer oyunculara karşı saygısızlık yapan oyuncular cezalandırılacaktır.</p>
-                    </div>
-
-                    <div class="rule-card" onclick="toggleRule(this)">
-                        <h3>🤝 Genel Davranış</h3>
-                        <p>Lütfen tüm oyuncular için eğlenceli ve güvenli bir ortam oluşturmaya yardımcı olun.</p>
+                        <h3>🤝 Saygı ve Oyun Ahlakı</h3>
+                        <p>Tüm oyunculara ve yönetim ekibine saygı gösterin. Oyun ahlakına uygun davranın ve hoşlanmadığınız durumları raporlayın.</p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL -->
-    <div id="ruleModal" class="modal">
-        <div class="modal-content">
-            <span class="modal-close" onclick="closeModal()">&times;</span>
-            <h2 id="modalTitle">Kural</h2>
-            <p id="modalDescription"></p>
-        </div>
-    </div>
-
     <script>
         function showPage(pageId) {
+            // Tüm sayfaları gizle
             const pages = document.querySelectorAll('.page');
             pages.forEach(page => page.classList.remove('active'));
+
+            // Seçilen sayfayı göster
             document.getElementById(pageId).classList.add('active');
+
+            // Sayfanın üstüne kaydır
             window.scrollTo(0, 0);
         }
 
         function toggleFaq(element) {
             const faqItem = element.parentElement;
+            
+            // Diğer tüm açık SSS'leri kapat
+            document.querySelectorAll('.faq-item.active').forEach(item => {
+                if (item !== faqItem) {
+                    item.classList.remove('active');
+                }
+            });
+
+            // Tıklanan SSS'yi aç/kapat
             faqItem.classList.toggle('active');
         }
 
         function toggleRule(element) {
             element.classList.toggle('expanded');
-            const title = element.querySelector('h3').textContent;
-            const description = element.querySelector('p').textContent;
-            
-            document.getElementById('modalTitle').textContent = title;
-            document.getElementById('modalDescription').textContent = description;
-            document.getElementById('ruleModal').classList.add('active');
-        }
-
-        function closeModal() {
-            document.getElementById('ruleModal').classList.remove('active');
-        }
-
-        window.onclick = function(event) {
-            const modal = document.getElementById('ruleModal');
-            if (event.target == modal) {
-                modal.classList.remove('active');
-            }
         }
     </script>
 </body>
