@@ -1,690 +1,197 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexaNW - Minecraft Server</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valorant | Tactical Arena</title>
+    <meta
+      name="description"
+      content="Profesyonel ve basit Valorant temalı landing page."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar container">
+        <div class="brand">VALORANT</div>
 
-        body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
-            color: #fff;
-            line-height: 1.6;
-            min-height: 100vh;
-        }
+        <div class="nav-links">
+          <a href="#anasayfa">Ana Sayfa</a>
+          <a href="#ajanlar">Ajanlar</a>
+          <a href="#haritalar">Haritalar</a>
+          <a href="#hakkinda">Hakkında</a>
+        </div>
 
-        /* NAVBAR */
-        nav {
-            background: rgba(10, 14, 39, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1rem 2rem;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 2px solid #00ffff;
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
-        }
+        <a href="#oyna" class="btn btn-primary">Şimdi Katıl</a>
+      </nav>
+    </header>
 
-        nav .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    <main id="anasayfa">
+      <section class="hero section-dark">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">TACTICAL ESPORTS</span>
+            <h1>Her tur, her karar önemlidir.</h1>
+            <p>
+              Sınıfının en iyi taktikçileriyle, hızlı reflekslerle ve doğru
+              ajan seçimleriyle zaferi elde et.
+            </p>
 
-        nav .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            background: linear-gradient(135deg, #00ffff, #7c3aed);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
-            cursor: pointer;
-        }
+            <div class="hero-actions">
+              <a href="#oyna" class="btn btn-primary">Ücretsiz Oyna</a>
+              <a href="#ajanlar" class="btn btn-secondary">Ajanları İncele</a>
+            </div>
 
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 2rem;
-        }
-
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            transition: 0.3s;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        nav a:hover {
-            color: #00ffff;
-            text-shadow: 0 0 10px #00ffff;
-        }
-
-        /* PAGES */
-        .page {
-            display: none;
-            padding-top: 80px;
-            min-height: 100vh;
-            padding-bottom: 4rem;
-        }
-
-        .page.active {
-            display: block;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* HERO */
-        .hero {
-            text-align: center;
-            padding: 5rem 2rem;
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(0, 255, 255, 0.05));
-        }
-
-        .hero h1 {
-            font-size: 5rem;
-            background: linear-gradient(135deg, #00ffff, #7c3aed);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1rem;
-            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
-            animation: glow 2s ease-in-out infinite;
-        }
-
-        @keyframes glow {
-            0%, 100% { text-shadow: 0 0 20px rgba(0, 255, 255, 0.5); }
-            50% { text-shadow: 0 0 40px rgba(0, 255, 255, 0.8); }
-        }
-
-        .hero p {
-            font-size: 1.5rem;
-            color: #00ffff;
-            margin-bottom: 2rem;
-            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
-        }
-
-        .hero .footer-text {
-            font-size: 1rem;
-            color: #a1a5b3;
-            margin-top: 3rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(124, 58, 237, 0.3);
-        }
-
-        /* SERVER INFO */
-        .server-info {
-            padding: 4rem 2rem;
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .info-card {
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(0, 255, 255, 0.1));
-            border: 2px solid #7c3aed;
-            border-radius: 10px;
-            padding: 2rem;
-            transition: 0.3s;
-            box-shadow: 0 0 15px rgba(124, 58, 237, 0.2);
-        }
-
-        .info-card:hover {
-            transform: translateY(-10px);
-            border-color: #00ffff;
-            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
-        }
-
-        .info-card h3 {
-            color: #00ffff;
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-            text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
-        }
-
-        .info-card p {
-            font-size: 1.1rem;
-            color: #a1a5b3;
-        }
-
-        /* FAQ */
-        .faq-section {
-            padding: 4rem 2rem;
-        }
-
-        .faq-item {
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(0, 255, 255, 0.1));
-            border: 2px solid #7c3aed;
-            border-radius: 10px;
-            margin-bottom: 1.5rem;
-            overflow: hidden;
-        }
-
-        .faq-question {
-            padding: 1.5rem;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: 0.3s;
-            font-weight: 600;
-        }
-
-        .faq-question:hover {
-            background: rgba(0, 255, 255, 0.1);
-            color: #00ffff;
-            text-shadow: 0 0 10px #00ffff;
-        }
-
-        .faq-arrow {
-            font-size: 1.5rem;
-            transition: 0.3s;
-        }
-
-        .faq-item.active .faq-arrow {
-            transform: rotate(180deg);
-        }
-
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
-            background: rgba(0, 0, 0, 0.2);
-        }
-
-        .faq-item.active .faq-answer {
-            max-height: 500px;
-            padding: 1.5rem;
-        }
-
-        .faq-answer p {
-            color: #a1a5b3;
-            line-height: 1.8;
-        }
-
-        .faq-answer-highlight {
-            background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(124, 58, 237, 0.2));
-            border-left: 3px solid #00ffff;
-            padding: 1rem;
-            border-radius: 5px;
-            margin-top: 1rem;
-            color: #00ffff;
-            font-weight: 600;
-            text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .copy-ip-btn {
-            background: linear-gradient(135deg, #00ffff, #7c3aed);
-            color: #0a0e27;
-            border: none;
-            padding: 0.6rem 1.2rem;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.85rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
-            white-space: nowrap;
-        }
-
-        .copy-ip-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 25px rgba(0, 255, 255, 0.8);
-        }
-
-        .copy-ip-btn:active {
-            transform: scale(0.95);
-        }
-
-        .copy-notification {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: linear-gradient(135deg, #00ffff, #7c3aed);
-            color: #0a0e27;
-            padding: 1rem 2rem;
-            border-radius: 8px;
-            font-weight: 700;
-            opacity: 0;
-            transform: translateY(20px);
-            pointer-events: none;
-            transition: all 0.3s ease;
-            z-index: 2000;
-            font-size: 1rem;
-            box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
-        }
-
-        .copy-notification.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* RULES */
-        .rules-section {
-            padding: 4rem 2rem;
-        }
-
-        .rules-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .rule-card {
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(0, 255, 255, 0.1));
-            border: 2px solid #7c3aed;
-            border-radius: 10px;
-            padding: 1.5rem;
-            cursor: pointer;
-            transition: 0.3s;
-            box-shadow: 0 0 15px rgba(124, 58, 237, 0.2);
-        }
-
-        .rule-card:hover {
-            transform: translateY(-10px);
-            border-color: #00ffff;
-            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
-        }
-
-        .rule-card h3 {
-            color: #00ffff;
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-            text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
-        }
-
-        .rule-card p {
-            color: #a1a5b3;
-            display: none;
-        }
-
-        .rule-card.expanded p {
-            display: block;
-            animation: slideDown 0.3s ease;
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* MODAL */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.9);
-            animation: fadeIn 0.3s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .modal.active {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-content {
-            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
-            border: 3px solid #00ffff;
-            border-radius: 15px;
-            padding: 3rem;
-            max-width: 600px;
-            width: 90%;
-            box-shadow: 0 0 50px rgba(0, 255, 255, 0.6);
-            animation: slideUp 0.3s ease;
-            position: relative;
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 1rem;
-            right: 1.5rem;
-            font-size: 2rem;
-            cursor: pointer;
-            color: #00ffff;
-            transition: 0.3s;
-        }
-
-        .modal-close:hover {
-            text-shadow: 0 0 15px #00ffff;
-        }
-
-        .modal-content h2 {
-            color: #00ffff;
-            margin-bottom: 1.5rem;
-            font-size: 1.8rem;
-            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
-        }
-
-        .modal-content p {
-            color: #a1a5b3;
-            line-height: 1.8;
-            margin-bottom: 1rem;
-        }
-
-        /* SECTIONS */
-        h2 {
-            font-size: 2.5rem;
-            background: linear-gradient(135deg, #00ffff, #7c3aed);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 2rem;
-            text-align: center;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            nav ul {
-                gap: 1rem;
-                font-size: 0.9rem;
-            }
-
-            .hero h1 {
-                font-size: 3rem;
-            }
-
-            .hero p {
-                font-size: 1.2rem;
-            }
-
-            h2 {
-                font-size: 1.8rem;
-            }
-
-            .info-grid, .rules-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .faq-answer-highlight {
-                flex-direction: column;
-                gap: 0.8rem;
-            }
-
-            .copy-ip-btn {
-                width: 100%;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- NAVBAR -->
-    <nav>
-        <div class="container">
-            <div class="logo" onclick="showPage('home')">NexaNW</div>
-            <ul>
-                <li><a onclick="showPage('home')">Ana Sayfa</a></li>
-                <li><a onclick="showPage('server')">Sunucu Bilgileri</a></li>
-                <li><a onclick="showPage('faq')">SSS</a></li>
-                <li><a onclick="showPage('rules')">Kurallar</a></li>
+            <ul class="meta-list">
+              <li><strong>5v5</strong> takım savaşı</li>
+              <li><strong>13</strong> round hedefi</li>
+              <li><strong>24</strong> temel ajan</li>
             </ul>
-        </div>
-    </nav>
+          </div>
 
-    <!-- ANA SAYFA -->
-    <div id="home" class="page active">
-        <div class="hero">
-            <h1>NexaNW</h1>
-            <p>Yeni Nesil Minecraft Deneyimi</p>
-            <div class="footer-text">© 2026 NexaNW. Tüm Hakları Saklıdır.</div>
-        </div>
-    </div>
-
-    <!-- SUNUCU BİLGİLERİ -->
-    <div id="server" class="page">
-        <div class="server-info">
-            <div class="container">
-                <h2>Sunucu Bilgileri</h2>
-                <div class="info-grid">
-                    <div class="info-card">
-                        <h3>🌐 Sunucu IP</h3>
-                        <p>NexaNW_com.aternos.me</p>
-                    </div>
-                    <div class="info-card">
-                        <h3>⚙️ Java Sürümleri</h3>
-                        <p>1.21 - 1.21.11 arası tüm sürümler desteklenir</p>
-                    </div>
-                    <div class="info-card">
-                        <h3>🎮 Oyun Modları</h3>
-                        <p>SMP, BoxPvP, Skyblock (Yakında), Towny (Yakında)</p>
-                    </div>
-                    <div class="info-card">
-                        <h3>📊 Sunucu Durumu</h3>
-                        <p>🟢 Çevrimiçi ve Aktif</p>
-                    </div>
-                    <div class="info-card">
-                        <h3>👥 Oyuncu Kapasitesi</h3>
-                        <p>Sınırsız Oyuncu</p>
-                    </div>
-                    <div class="info-card">
-                        <h3>💬 İletişim</h3>
-                        <p>Sunucuda oyuncu destek ekibi bulunmaktadır</p>
-                    </div>
-                </div>
+          <div class="hero-card">
+            <div class="card-badge">AKTIF HARİTA</div>
+            <h3>ASCENT</h3>
+            <div class="mini-grid">
+              <div>
+                <span>Mod</span>
+                <strong>Competitive</strong>
+              </div>
+              <div>
+                <span>Özellik</span>
+                <strong>Kontrol</strong>
+              </div>
+              <div>
+                <span>Güç</span>
+                <strong>Dinamik</strong>
+              </div>
+              <div>
+                <span>Seviye</span>
+                <strong>Elite</strong>
+              </div>
             </div>
+          </div>
         </div>
-    </div>
+      </section>
 
-    <!-- SSS -->
-    <div id="faq" class="page">
-        <div class="faq-section">
-            <div class="container">
-                <h2>Sıkça Sorulan Sorular</h2>
-                <div style="margin-top: 3rem;">
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFaq(this)">
-                            <span>Sunucuya nasıl katılırım?</span>
-                            <span class="faq-arrow">▼</span>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Minecraft istemcinizi açın, "Sunucu Ekle" butonuna tıklayın ve sunucu adresi olarak "NexaNW_com.aternos.me" yazın. Ardından sunucuya bağlanabilirsiniz.</p>
-                            <div class="faq-answer-highlight">
-                                <span>📋 Sunucu IP: NexaNW_com.aternos.me</span>
-                                <button class="copy-ip-btn" onclick="copyIP()">📋 Kopyala</button>
-                            </div>
-                        </div>
-                    </div>
+      <section class="stats">
+        <div class="container stats-grid">
+          <div class="stat-box">
+            <span class="stat-number">4.9M+</span>
+            <span class="stat-label">Oyuncu</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">250+</span>
+            <span class="stat-label">Turnuva</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">99%</span>
+            <span class="stat-label">Eşsiz deneyim</span>
+          </div>
+        </div>
+      </section>
 
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFaq(this)">
-                            <span>Hangi Java versiyonları destekleniyor?</span>
-                            <span class="faq-arrow">▼</span>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Sunucumuz Java 1.21 ile 1.21.11 arasındaki tüm sürümleri desteklemektedir. Eğer eski bir versiyonunuz varsa lütfen güncelleyin.</p>
-                        </div>
-                    </div>
+      <section id="ajanlar" class="section-light">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">AJANLAR</span>
+            <h2>Her ajan farklı bir savaş şekli taşır.</h2>
+          </div>
 
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFaq(this)">
-                            <span>Sunucu ne zaman online olur?</span>
-                            <span class="faq-arrow">▼</span>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Sunucumuz genellikle aktiftir ve çoğu zaman erişilebilir durumdadır. Bakım çalışmaları ve teknik sorunlar dışında her zaman oyuncu kabul etmeye hazırız.</p>
-                        </div>
-                    </div>
+          <div class="agent-grid">
+            <article class="agent-card">
+              <div class="agent-avatar jett">J</div>
+              <h3>JETT</h3>
+              <p>Hızlı hareket, yüksek çeviklik ve son dakika kaçışları.</p>
+            </article>
 
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFaq(this)">
-                            <span>Skyblock ve Towny modları ne zaman açılacak?</span>
-                            <span class="faq-arrow">▼</span>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Skyblock ve Towny modları çok yakında sunucuya eklenecektir. Güncellemeler için sunucuyu takip etmeyi unutmayın!</p>
-                        </div>
-                    </div>
+            <article class="agent-card">
+              <div class="agent-avatar sova">S</div>
+              <h3>SOVA</h3>
+              <p>Bilgi toplama ve bilgiyi rakibin üstüne yıkma uzmanı.</p>
+            </article>
 
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFaq(this)">
-                            <span>Kuralları ihlal edersem ne olur?</span>
-                            <span class="faq-arrow">▼</span>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Kuralları ihlal eden oyuncular uyarı, mute, geçici yasak veya kalıcı yasak cezası alabilirler. Ceza türü ihlal türüne bağlı olarak değişir.</p>
-                        </div>
-                    </div>
+            <article class="agent-card">
+              <div class="agent-avatar raze">R</div>
+              <h3>RAZE</h3>
+              <p>Patlayıcı güç, kontrollü kaos ve baskı kurma yeteneği.</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-                    <div class="faq-item">
-                        <div class="faq-question" onclick="toggleFaq(this)">
-                            <span>🎯 Yetkili Alımı Var mı?</span>
-                            <span class="faq-arrow">▼</span>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Evet! NexaNW sunucusu yeni yetkili ve ekip üyeleri arıyor. Admin, Moderatör, Builder ve diğer rol başvuruları açık. Yetkili olmakla ilgili tüm detaylar ve başvuru şartları için lütfen sunucuya katılın ve destek ekibine ulaşın.</p>
-                            <div class="faq-answer-highlight">
-                                <span>💡 İpucu: Sunucuya katıldıktan sonra /yetkilibaşvuru komutunu kullanabilir veya yönetim ekibine doğrudan mesaj gönderebilirsiniz!</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+      <section id="haritalar" class="section-dark">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">HARİTALAR</span>
+            <h2>Her rota benzersiz bir strateji gerektirir.</h2>
+          </div>
+
+          <div class="map-grid">
+            <article class="map-card">
+              <span class="map-tag">BIND</span>
+              <h3>Hızlı baskı</h3>
+            </article>
+            <article class="map-card">
+              <span class="map-tag">ASCENT</span>
+              <h3>Kontrol ve alan</h3>
+            </article>
+            <article class="map-card">
+              <span class="map-tag">LOTUS</span>
+              <h3>Çok katmanlı plan</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="hakkinda" class="section-light about-section">
+        <div class="container about-grid">
+          <div class="about-copy">
+            <span class="eyebrow">NEDEN VALORANT?</span>
+            <h2>Basit kurallar. Büyük baskı. Mükemmel anlar.</h2>
+            <p>
+              Valorant, takım koordinasyonu, doğru ajan seçimi ve mükemmel
+              zamanlama üzerine kurulu dinamik bir taktik FPS deneyimidir.
+            </p>
+            <p>
+              Hızlı öğrenilen akış, derin strateji ve üst düzey rekabet ruhuyla,
+              her tur bir meydan okumaya dönüşür.
+            </p>
+          </div>
+
+          <div class="about-box">
+            <div class="about-item">
+              <strong>01</strong>
+              <span>Takım çalışması</span>
             </div>
-        </div>
-    </div>
-
-    <!-- KURALLAR -->
-    <div id="rules" class="page">
-        <div class="rules-section">
-            <div class="container">
-                <h2>NexaNW Kuralları</h2>
-                <div class="rules-grid">
-                    <div class="rule-card" onclick="toggleRule(this)">
-                        <h3>🚫 Hile Kullanımı</h3>
-                        <p>Herhangi bir türde hile, mod veya cheat kullanımı kesinlikle yasaktır. Tespit edilenler kalıcı olarak banlanır.</p>
-                    </div>
-
-                    <div class="rule-card" onclick="toggleRule(this)">
-                        <h3>💬 Küfür ve Hakaret</h3>
-                        <p>Diğer oyunculara küfür etmek, aşağılamak veya hakaret etmek kesinlikle yasaktır. Saygılı bir ortam oluşturulmalıdır.</p>
-                    </div>
-
-                    <div class="rule-card" onclick="toggleRule(this)">
-                        <h3>📢 Reklam</h3>
-                        <p>Başka sunucu, Discord serveri veya sitelerin reklamını yapmak kesinlikle yasaktır. Yakalananlara mute ve ban cezası verilir.</p>
-                    </div>
-
-                    <div class="rule-card" onclick="toggleRule(this)">
-                        <h3>🔄 Spam</h3>
-                        <p>Chat'te spam mesaj göndermek, aynı mesajı defalarca tekrarlamak, uzun yazılar yazmak yasaktır. Mute cezası alabilirsiniz.</p>
-                    </div>
-
-                    <div class="rule-card" onclick="toggleRule(this)">
-                        <h3>🐛 Bug Kullanımı</h3>
-                        <p>Sunucuda keşfettiğiniz bug veya exploitlara yönelik yapmayın. Hemen yönetim ekibine bildirin. Kullananlar cezalandırılır.</p>
-                    </div>
-
-                    <div class="rule-card" onclick="toggleRule(this)">
-                        <h3>💰 Dolandırıcılık</h3>
-                        <p>Diğer oyuncuları dolandırmak, aldatmak, eşya/para çalmak kesinlikle yasaktır. Ciddi cezalar uygulanır.</p>
-                    </div>
-
-                    <div class="rule-card" onclick="toggleRule(this)">
-                        <h3>🤝 Saygı ve Oyun Ahlakı</h3>
-                        <p>Tüm oyunculara ve yönetim ekibine saygı gösterin. Oyun ahlakına uygun davranın ve hoşlanmadığınız durumları raporlayın.</p>
-                    </div>
-                </div>
+            <div class="about-item">
+              <strong>02</strong>
+              <span>Yüksek tempolu savaş</span>
             </div>
+            <div class="about-item">
+              <strong>03</strong>
+              <span>Rekabetçi deneyim</span>
+            </div>
+          </div>
         </div>
-    </div>
+      </section>
 
-    <!-- COPY NOTIFICATION -->
-    <div class="copy-notification" id="copyNotification">✅ Sunucu IP'si kopyalandı!</div>
+      <section id="oyna" class="cta-section">
+        <div class="container cta-box">
+          <div>
+            <span class="eyebrow">HAZIRSIN MI?</span>
+            <h2>Şimdi oyuna katıl ve ilk zaferini kazan.</h2>
+          </div>
+          <a href="#" class="btn btn-primary">Oyuna Başla</a>
+        </div>
+      </section>
+    </main>
 
-    <script>
-        function showPage(pageId) {
-            // Tüm sayfaları gizle
-            const pages = document.querySelectorAll('.page');
-            pages.forEach(page => page.classList.remove('active'));
-
-            // Seçilen sayfayı göster
-            document.getElementById(pageId).classList.add('active');
-
-            // Sayfanın üstüne kaydır
-            window.scrollTo(0, 0);
-        }
-
-        function toggleFaq(element) {
-            const faqItem = element.parentElement;
-            
-            // Diğer tüm açık SSS'leri kapat
-            document.querySelectorAll('.faq-item.active').forEach(item => {
-                if (item !== faqItem) {
-                    item.classList.remove('active');
-                }
-            });
-
-            // Tıklanan SSS'yi aç/kapat
-            faqItem.classList.toggle('active');
-        }
-
-        function toggleRule(element) {
-            element.classList.toggle('expanded');
-        }
-
-        function copyIP() {
-            const ipAddress = "NexaNW_com.aternos.me";
-            navigator.clipboard.writeText(ipAddress).then(() => {
-                // Notification göster
-                const notification = document.getElementById('copyNotification');
-                notification.classList.add('show');
-                
-                // 3 saniye sonra kapat
-                setTimeout(() => {
-                    notification.classList.remove('show');
-                }, 3000);
-            }).catch(err => {
-                console.error('Kopyalama başarısız:', err);
-            });
-        }
-    </script>
-</body>
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <div class="brand footer-brand">VALORANT</div>
+        <p>© 2026 Tactical Arena. Tüm hakları saklıdır.</p>
+      </div>
+    </footer>
+  </body>
 </html>
